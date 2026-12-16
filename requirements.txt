@@ -1,0 +1,2 @@
+pdfplumber>=0.11.0
+PyMySQL>=1.1.0

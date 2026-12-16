@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>Ozon 导单系统 · 运行报表</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin:0; padding:32px; background:#f5f6f8;
+         font-family: -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif; color:#1f2329; }
+  h1 { font-size:22px; margin:0 0 4px; }
+  .sub { color:#8a9099; font-size:13px; margin-bottom:24px; }
+  .cards { display:flex; gap:16px; margin-bottom:24px; flex-wrap:wrap; }
+  .card { flex:1; min-width:180px; background:#fff; border-radius:10px; padding:18px 20px;
+           box-shadow:0 1px 3px rgba(0,0,0,.06); }
+  .card .k { font-size:12px; color:#8a9099; margin-bottom:8px; }
+  .card .v { font-size:26px; font-weight:600; }
+  .card .v small { font-size:13px; font-weight:400; color:#8a9099; margin-left:4px; }
+  h2 { font-size:15px; margin:28px 0 10px; }
+  table { width:100%; border-collapse:collapse; background:#fff; border-radius:10px;
+           overflow:hidden; box-shadow:0 1px 3px rgba(0,0,0,.06); }
+  th, td { padding:10px 14px; font-size:13px; text-align:left; border-bottom:1px solid #eef0f3; }
+  th { background:#fafbfc; color:#646a73; font-weight:500; }
+  tr:last-child td { border-bottom:none; }
+  td.num { font-variant-numeric: tabular-nums; }
+  .tag { display:inline-block; padding:2px 8px; border-radius:10px; font-size:12px; }
+  .ok { background:#e8f7ee; color:#14a44d; }
+  .warn { background:#fff4e5; color:#d97706; }
+  .bad { background:#fdecec; color:#d93026; }
+  .foot { margin-top:28px; color:#a0a6ad; font-size:12px; }
+</style>
+</head>
+<body>
+  <h1>Ozon 订单导入系统 · 运行报表</h1>
+  <div class="sub">数据源：MySQL 独立库 ozon_import　|　生成时间：2026-12-17 01:55:59</div>
+
+  <div class="cards">
+    <div class="card"><div class="k">已入库批次</div><div class="v">2<small>批</small></div></div>
+    <div class="card"><div class="k">累计件数</div><div class="v">9<small>件</small></div></div>
+    <div class="card"><div class="k">累计金额</div><div class="v">256.10<small>累计</small></div></div>
+    <div class="card"><div class="k">库存预警</div><div class="v">2<small>个 SKU</small></div></div>
+  </div>
+
+  <h2>批次台账</h2>
+  <table>
+    <tr><th>批次</th><th>状态</th><th>订单号</th><th>文件件数</th><th>页眉件数</th><th>解析件数</th><th>SKU 数</th><th>金额</th></tr>
+    <tr><td>ozon-20260211-D__4</td><td><span class="tag ok">archived</span></td><td>ozon-20260211-D__4</td><td class='num'>4</td><td class='num'>4</td><td class='num'>4</td><td class='num'>3</td><td class='num'>108.30</td></tr>
+<tr><td>ozon-20260210-C__5</td><td><span class="tag ok">archived</span></td><td>ozon-20260210-C__5</td><td class='num'>5</td><td class='num'>5</td><td class='num'>5</td><td class='num'>4</td><td class='num'>147.80</td></tr>
+  </table>
+
+  <h2>SKU 销量汇总</h2>
+  <table>
+    <tr><th>SKU</th><th>商品名称</th><th>类目</th><th>出现批次</th><th>累计件数</th><th>累计金额</th><th>当前库存</th></tr>
+    <tr><td>NX-EL-202</td><td>桌面小风扇 USB 静音</td><td>电器</td><td class='num'>1</td><td class='num'>2</td><td class='num'>78.00</td><td class='num'>40</td></tr>
+<tr><td>NX-HM-101</td><td>沥水篮 双层</td><td>家居用品</td><td class='num'>1</td><td class='num'>2</td><td class='num'>49.00</td><td class='num'>48</td></tr>
+<tr><td>NX-EL-201</td><td>迷你加湿器 300ml</td><td>电器</td><td class='num'>1</td><td class='num'>1</td><td class='num'>69.00</td><td class='num'>5</td></tr>
+<tr><td>NX-PT-301</td><td>猫抓板 瓦楞 加厚</td><td>宠物用品</td><td class='num'>1</td><td class='num'>1</td><td class='num'>19.90</td><td class='num'>59</td></tr>
+<tr><td>NX-OF-401</td><td>文件收纳盒 A4</td><td>办公用品</td><td class='num'>1</td><td class='num'>1</td><td class='num'>16.80</td><td class='num'>54</td></tr>
+<tr><td>NX-KT-501</td><td>硅胶铲 耐高温</td><td>厨房用品</td><td class='num'>1</td><td class='num'>1</td><td class='num'>13.50</td><td class='num'>24</td></tr>
+<tr><td>NX-OF-402</td><td>中性笔 0.5mm 黑色 10支</td><td>办公用品</td><td class='num'>1</td><td class='num'>1</td><td class='num'>9.90</td><td class='num'>11</td></tr>
+  </table>
+
+  <h2>库存预警</h2>
+  <table>
+    <tr><th>SKU</th><th>商品名称</th><th>当前库存</th><th>安全库存</th><th>状态</th></tr>
+    <tr><td>NX-EL-201</td><td>迷你加湿器 300ml</td><td class='num'>5</td><td class='num'>8</td><td><span class="tag warn">偏低</span></td></tr>
+<tr><td>NX-OF-402</td><td>中性笔 0.5mm 黑色 10支</td><td class='num'>11</td><td class='num'>20</td><td><span class="tag warn">偏低</span></td></tr>
+  </table>
+
+  <div class="foot">本报表由系统自动生成，数据全部来自本地 MySQL 库，不涉及任何外部表格或第三方接口。</div>
+</body>
+</html>
